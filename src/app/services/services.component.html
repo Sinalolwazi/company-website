@@ -1,0 +1,62 @@
+<!-- Page Header -->
+<section class="page-header bg-primary text-white py-5">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Our Services</h1>
+    <p class="lead">Comprehensive technology solutions tailored to your business needs</p>
+  </div>
+</section>
+
+<!-- Services Grid -->
+<section class="services-section py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 mb-4" *ngFor="let service of services">
+        <div class="card h-100 border-0 shadow-sm service-card">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <i class="bi {{ service.icon }} display-4 text-primary me-3"></i>
+              <h4 class="card-title mb-0">{{ service.title }}</h4>
+            </div>
+            <p class="card-text text-muted">{{ service.description }}</p>
+            <ul class="list-unstyled mt-3">
+              <li class="mb-2" *ngFor="let feature of service.features">
+                <i class="bi bi-check-circle-fill text-success me-2"></i>{{ feature }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process Section -->
+<section class="process-section py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Our Process</h2>
+      <p class="text-muted">How we deliver excellence, step by step</p>
+    </div>
+    <div class="row">
+      <div class="col-md-4 col-sm-6 mb-4" *ngFor="let step of processSteps">
+        <div class="process-card text-center">
+          <div class="process-number bg-primary text-white rounded-circle mx-auto mb-3">
+            {{ step.step }}
+          </div>
+          <h5 class="fw-bold">{{ step.title }}</h5>
+          <p class="text-muted small mb-0">{{ step.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 bg-primary text-white">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Ready to Get Started?</h2>
+    <p class="lead mb-4">Let's discuss how our services can help your business grow.</p>
+    <a routerLink="/contact" class="btn btn-light btn-lg">Contact Us Today</a>
+  </div>
+</section>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

@@ -1,0 +1,125 @@
+<div *ngIf="product; else notFound">
+  <!-- Breadcrumb -->
+  <nav class="bg-light py-3">
+    <div class="container">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item"><a routerLink="/products" class="text-decoration-none">Products</a></li>
+        <li class="breadcrumb-item active">{{ product.name }}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Product Details -->
+  <section class="product-details py-5">
+    <div class="container">
+      <div class="row">
+        <!-- Product Image -->
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <div class="product-image-wrapper">
+            <img [src]="product.image" [alt]="product.name" class="img-fluid rounded shadow">
+          </div>
+        </div>
+        
+        <!-- Product Info -->
+        <div class="col-lg-6">
+          <span class="badge bg-primary mb-3">Enterprise Solution</span>
+          <h1 class="display-5 fw-bold mb-3">{{ product.name }}</h1>
+          <p class="lead text-muted mb-4">{{ product.shortDescription }}</p>
+          
+          <div class="product-price-wrapper mb-4">
+            <span class="h2 text-primary fw-bold">{{ product.price | currency }}</span>
+            <span class="text-muted ms-2"><del>{{ (product.price * 1.2) | currency }}</del></span>
+            <span class="badge bg-success ms-2">20% OFF</span>
+          </div>
+
+          <!-- Add to Cart Button -->
+          <div class="d-flex gap-3 mb-4">
+            <button 
+              class="btn btn-primary btn-lg px-5"
+              (click)="addToCart()"
+              [class.btn-success]="addedToCart">
+              <i class="bi" [ngClass]="addedToCart ? 'bi-check-circle-fill' : 'bi-cart-plus'" class="me-2"></i>
+              {{ addedToCart ? 'Added to Cart!' : 'Add to Cart' }}
+            </button>
+            <a routerLink="/products" class="btn btn-outline-secondary btn-lg">
+              <i class="bi bi-arrow-left me-2"></i>Back to Products
+            </a>
+          </div>
+
+          <!-- Quick Features -->
+          <div class="row g-3 mb-4">
+            <div class="col-6" *ngFor="let feature of features">
+              <div class="d-flex align-items-center">
+                <i class="bi {{ feature.icon }} text-primary fs-4 me-2"></i>
+                <div>
+                  <small class="text-muted d-block">{{ feature.title }}</small>
+                  <span class="fw-semibold">{{ feature.description }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Description -->
+      <div class="row mt-5">
+        <div class="col-12">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+              <h3 class="fw-bold mb-4">
+                <i class="bi bi-file-text me-2"></i>Product Description
+              </h3>
+              <p class="lead">{{ product.fullDescription }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Actions -->
+      <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+          <div class="card border-0 bg-light">
+            <div class="card-body text-center">
+              <i class="bi bi-truck fs-1 text-primary mb-2"></i>
+              <h5>Free Delivery</h5>
+              <small class="text-muted">Digital delivery within 24 hours</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card border-0 bg-light">
+            <div class="card-body text-center">
+              <i class="bi bi-arrow-repeat fs-1 text-primary mb-2"></i>
+              <h5>Free Updates</h5>
+              <small class="text-muted">Lifetime updates included</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card border-0 bg-light">
+            <div class="card-body text-center">
+              <i class="bi bi-headset fs-1 text-primary mb-2"></i>
+              <h5>24/7 Support</h5>
+              <small class="text-muted">Dedicated support team</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<ng-template #notFound>
+  <section class="not-found py-5">
+    <div class="container text-center">
+      <i class="bi bi-exclamation-triangle display-1 text-warning mb-4"></i>
+      <h2 class="fw-bold">Product Not Found</h2>
+      <p class="text-muted mb-4">The product you're looking for doesn't exist or has been removed.</p>
+      <a routerLink="/products" class="btn btn-primary">
+        <i class="bi bi-arrow-left me-2"></i>Back to Products
+      </a>
+    </div>
+  </section>
+</ng-template>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

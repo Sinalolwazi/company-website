@@ -1,0 +1,122 @@
+<!-- Hero Section with Glass Content Box -->
+<section class="hero-section bg-primary text-white py-5 position-relative">
+  <!-- Optional: decorative blurred orbs for depth -->
+  <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden" style="z-index: 0;">
+    <div class="position-absolute" style="width: 300px; height: 300px; background: rgba(255,255,255,0.1); border-radius: 50%; filter: blur(40px); top: -100px; right: -50px;"></div>
+    <div class="position-absolute" style="width: 200px; height: 200px; background: rgba(255,255,255,0.15); border-radius: 50%; filter: blur(30px); bottom: -50px; left: 10%;"></div>
+  </div>
+  
+  <div class="container position-relative" style="z-index: 1;">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-lg-6">
+        <!-- Glass content wrapper -->
+        <div class="glass p-4 p-lg-5 d-inline-block w-100">
+          <h1 class="display-4 fw-bold mb-4 animate-fade-in">Welcome to {{ companyInfo.name }}</h1>
+          <p class="lead mb-4">{{ companyInfo.tagline }}</p>
+          <p class="mb-4">{{ companyInfo.mission }}</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a routerLink="/services" class="btn btn-glass-light btn-lg">Our Services</a>
+            <a routerLink="/contact" class="btn btn-glass btn-lg">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center mt-4 mt-lg-0">
+        <div class="hero-image-container">
+          <!-- Glass-framed image -->
+          <div class="glass p-2 d-inline-block">
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=400&fit=crop" 
+                 alt="Team collaboration" class="img-fluid rounded shadow-lg">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section with Glass Cards -->
+<section class="stats-section py-5" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3 col-6 mb-3 mb-md-0" *ngFor="let stat of stats">
+        <div class="stat-glass h-100">
+          <h2 class="display-5 fw-bold mb-1">{{ stat.number }}</h2>
+          <p class="text-white-50 mb-0 small">{{ stat.label }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>z
+
+<!-- About Preview Section with Glass Overlay -->
+<section class="about-preview py-5 position-relative">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <!-- Glass image frame -->
+        <div class="glass p-3 d-inline-block">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop" 
+               alt="Our team" class="img-fluid rounded">
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <!-- Glass content panel -->
+        <div class="glass p-4 p-lg-5">
+          <h2 class="fw-bold mb-4">Who We Are</h2>
+          <p class="lead">{{ companyInfo.name }} is a leading technology company based in {{ companyInfo.headquarters }}. Founded in {{ companyInfo.founded }}, we have been at the forefront of digital innovation.</p>
+          <p class="mb-4">Our team of experts combines deep technical expertise with business acumen to deliver solutions that make a real difference.</p>
+          <a routerLink="/about" class="btn btn-glass-light">Learn More About Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section with Glass Cards -->
+<section class="features-section py-5" style="background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Why Choose Us</h2>
+      <p class="text-muted">Discover what makes us different</p>
+    </div>
+    <div class="row">
+      <div class="col-md-3 col-6 mb-4" *ngFor="let feature of features">
+        <!-- Glass feature cards -->
+        <div class="card h-100 border-0 feature-card">
+          <div class="card-body">
+            <div class="feature-icon mb-3">
+              <i class="bi {{ feature.icon }} display-4 text-primary"></i>
+            </div>
+            <h5 class="card-title">{{ feature.title }}</h5>
+            <p class="card-text text-muted small">{{ feature.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vision Section with Glass Centerpiece -->
+<section class="vision-section py-5 bg-primary text-white position-relative">
+  <div class="position-absolute top-0 start-0 w-100 h-100" style="background: radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, transparent 70%);"></div>
+  <div class="container text-center position-relative">
+    <div class="glass-dark d-inline-block p-4 p-lg-5" style="max-width: 900px;">
+      <h2 class="fw-bold mb-4">Our Vision</h2>
+      <p class="lead mb-4">{{ companyInfo.vision }}</p>
+      <a routerLink="/products" class="btn btn-glass-light btn-lg">Explore Our Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section with Glass Panel -->
+<section class="cta-section py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+  <div class="container text-center">
+    <div class="glass-dark d-inline-block p-4 p-lg-5">
+      <h2 class="fw-bold mb-4">Ready to Transform Your Business?</h2>
+      <p class="text-white-50 mb-4">Let's discuss how we can help you achieve your goals.</p>
+      <a routerLink="/contact" class="btn btn-glass-light btn-lg px-5">Contact Us Today</a>
+    </div>
+  </div>
+</section>
+
+<!-- Keep your existing script -->
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

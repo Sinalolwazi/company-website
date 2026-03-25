@@ -1,0 +1,62 @@
+<!-- Page Header -->
+<section class="page-header bg-primary text-white py-5">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Blog</h1>
+    <p class="lead">Industry insights, news, and case studies from our team</p>
+  </div>
+</section>
+
+<!-- Blog Posts -->
+<section class="blog-section py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <article class="blog-post mb-5" *ngFor="let post of blogPosts">
+          <div class="card border-0 shadow-sm">
+            <img [src]="post.image" [alt]="post.title" class="card-img-top">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-3">
+                <span class="badge bg-primary me-2">{{ post.category }}</span>
+                <small class="text-muted">{{ post.date }}</small>
+                <small class="text-muted ms-3">
+                  <i class="bi bi-clock me-1"></i>{{ post.readTime }}
+                </small>
+              </div>
+              <h3 class="card-title fw-bold">{{ post.title }}</h3>
+              <p class="text-muted mb-2">
+                <i class="bi bi-person me-1"></i>By {{ post.author }}
+              </p>
+              <p class="card-text lead">{{ post.excerpt }}</p>
+              
+              <div *ngIf="expandedPost === post.id" class="post-content mt-4">
+                <div class="content-wrapper" style="white-space: pre-wrap;">{{ post.content }}</div>
+              </div>
+              
+              <button class="btn btn-outline-primary mt-3" (click)="toggleExpand(post.id)">
+                <i class="bi" [ngClass]="expandedPost === post.id ? 'bi-chevron-up' : 'bi-chevron-down'" class="me-1"></i>
+                {{ expandedPost === post.id ? 'Read Less' : 'Read More' }}
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section py-5 bg-light">
+  <div class="container text-center">
+    <h3 class="fw-bold mb-3">Subscribe to Our Newsletter</h3>
+    <p class="text-muted mb-4">Stay updated with the latest industry news and insights</p>
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="input-group">
+          <input type="email" class="form-control" placeholder="Enter your email">
+          <button class="btn btn-primary" type="button">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
